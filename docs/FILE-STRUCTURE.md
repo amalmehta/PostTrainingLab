@@ -3,7 +3,6 @@
 ```
 post_training/
 ├── README.md                 What it is, screenshots, links
-├── post_training.md          The project brief (spec, assumptions, changelog)
 ├── train.py                  Trains one seed through every stage; writes runs/seed<N>/
 ├── export.py                 Aggregates seeds into site/data/ (+ trajectory gallery)
 ├── requirements.txt          Python dependencies (torch 2.2.2, numpy<2, pytest)

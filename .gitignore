@@ -17,3 +17,8 @@ runs_v1/
 
 # Local tooling
 .claude/
+
+# Build notes, kept local
+/CLAUDE.md
+/Shortcuts.md
+/post_training.md
