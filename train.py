@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0 = default)")
+    ap.add_argument("--core", action="store_true", help="stop after SFT, GRPO and DPO (what shift.py needs)")
     args = ap.parse_args()
     if args.threads:
         torch.set_num_threads(args.threads)
@@ -158,7 +159,7 @@ def main():
     grpo_run("grpo", sft, frozen(sft), cfg["beta"], snapshot=snapper("grpo"))
 
     pairs = None
-    for name, nll in [("dpo", cfg["dpo_nll"]), ("dpo_plain", 0.0)]:
+    for name, nll in [("dpo", cfg["dpo_nll"]), ("dpo_plain", 0.0)][:1 if args.core else 2]:
         if finished(name):
             restore(name)
             continue
@@ -175,6 +176,9 @@ def main():
         policies[name] = pol
         evals[name] = hist[name][-1]["eval"]
         save_stage(name)
+
+    if args.core:
+        return log("core stages done")
 
     grpo_run("hack", sft, frozen(sft), cfg["beta"], reward_fn=closeness_reward, snapshot=snapper("hack"))
 

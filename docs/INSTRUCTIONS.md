@@ -80,3 +80,14 @@ python3 -m http.server -d site 8000
 - **Edit walls**: click interior cells to add or remove walls. An edit that would make
   the level unsolvable is refused.
 - Under each maze, the bars show the policy's probability for each action in the current state.
+
+## Mazes with new shapes
+
+Eight seeds of SFT, GRPO and DPO on 1,000 mazes of each of three layouts none of them trained on. Predictions were registered first.
+
+```bash
+for s in 3 4 5 6 7; do .venv/bin/python train.py --core --seed $s --threads 2; done   # stops after DPO
+.venv/bin/python shift.py --run                                                      # results/shift.json
+```
+
+GRPO solves 49% of them, SFT 38% and DPO 47%. On 1,000 fresh mazes of the training kind it's 80%, 63% and 79%.
